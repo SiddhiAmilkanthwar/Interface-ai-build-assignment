@@ -1,0 +1,22 @@
+- text: "FNB Core Banking System v4.2.1 | User: admin | Branch: MAIN"
+- link "Member Search":
+  - /url: /members
+- link "Accounts":
+  - /url: /members
+- link "Reports":
+  - /url: /members
+- link "Logout":
+  - /url: /logout
+- text: ACCOUNT DETAIL — ACC-9010
+- dialog "Confirmation Required":
+  - strong: CONFIRMATION REQUIRED
+  - paragraph:
+    - text: You are about to open the servicing panel for account
+    - strong: ACC-9010
+    - text: . This action will be logged. Proceed?
+  - button "Yes, Proceed"
+  - link "Cancel":
+    - /url: /members/67890
+- link "« Back to Member":
+  - /url: /members/67890
+- text: "FNB Core Banking © 2009 Fidelity National Banking Systems Inc. | Session: SID-1786899960507"

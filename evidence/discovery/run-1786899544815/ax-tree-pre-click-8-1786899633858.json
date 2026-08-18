@@ -1,0 +1,39 @@
+- text: "FNB Core Banking System v4.2.1 | User: admin | Branch: MAIN"
+- link "Member Search":
+  - /url: /members
+- link "Accounts":
+  - /url: /members
+- link "Reports":
+  - /url: /members
+- link "Logout":
+  - /url: /logout
+- text: MEMBER SEARCH
+- table:
+  - rowgroup:
+    - 'row "Member ID: 67890 Search"':
+      - 'cell "Member ID: 67890"':
+        - text: "Member ID:"
+        - textbox "member-id": "67890"
+      - cell "Search":
+        - button "Search"
+- text: SEARCH RESULTS
+- table:
+  - rowgroup:
+    - row "Member ID Full Name Phone Member Since Action":
+      - columnheader "Member ID"
+      - columnheader "Full Name"
+      - columnheader "Phone"
+      - columnheader "Member Since"
+      - columnheader "Action"
+  - rowgroup:
+    - row "67890 Robert A. Nguyen 555-0188 2021-07-22 Open":
+      - cell "67890"
+      - cell "Robert A. Nguyen":
+        - link "Robert A. Nguyen":
+          - /url: /members/67890
+      - cell "555-0188"
+      - cell "2021-07-22"
+      - cell "Open":
+        - link "Open":
+          - /url: /members/67890
+- text: "FNB Core Banking © 2009 Fidelity National Banking Systems Inc. | Session: SID-1786899565745"

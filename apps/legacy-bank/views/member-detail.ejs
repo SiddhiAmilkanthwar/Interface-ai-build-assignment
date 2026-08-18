@@ -1,0 +1,65 @@
+<div class="panel">
+  <div class="panel-title">MEMBER RECORD — ID: <%- member.id %></div>
+  <table style="width:auto; border:none;">
+    <tr>
+      <td style="border:none; font-weight:bold; width:120px;">Name:</td>
+      <td style="border:none;"><%- member.name %></td>
+    </tr>
+    <tr>
+      <td style="border:none; font-weight:bold;">Member ID:</td>
+      <td style="border:none;"><%- member.id %></td>
+    </tr>
+    <tr>
+      <td style="border:none; font-weight:bold;">Phone:</td>
+      <td style="border:none;"><%- member.phone %></td>
+    </tr>
+    <tr>
+      <td style="border:none; font-weight:bold;">Email:</td>
+      <td style="border:none;"><%- member.email %></td>
+    </tr>
+    <tr>
+      <td style="border:none; font-weight:bold;">Address:</td>
+      <td style="border:none;"><%- member.address %></td>
+    </tr>
+    <tr>
+      <td style="border:none; font-weight:bold;">Join Date:</td>
+      <td style="border:none;"><%- member.joinDate %></td>
+    </tr>
+  </table>
+</div>
+
+<div class="panel">
+  <div class="panel-title">ACCOUNTS</div>
+  <section id="accounts">
+    <table id="accounts-table">
+      <thead>
+        <tr>
+          <th>Account #</th>
+          <th>Type</th>
+          <th>Balance</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const acc of member.accounts) { %>
+        <tr>
+          <td><%- acc.id %></td>
+          <td class="acct-type"><%- acc.type %></td>
+          <td>$<%- acc.balance.toFixed(2) %></td>
+          <td><%- acc.status %></td>
+          <td>
+            <% if (acc.status !== 'CLOSED') { %>
+            <a href="/accounts/<%- acc.id %>?member=<%- member.id %>" class="btn">Open <%- acc.type %></a>
+            <% } else { %>
+            <span style="color:#999; font-size:11px;">CLOSED</span>
+            <% } %>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<a href="/members" class="btn">&laquo; Back to Search</a>

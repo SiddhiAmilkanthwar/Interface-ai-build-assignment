@@ -1,0 +1,16 @@
+{"ts":"2026-08-16T12:56:40.414Z","type":"run_start","data":{"capabilityId":"member.account_servicing","inputs":{"member_id":"12345"}}}
+{"ts":"2026-08-16T12:56:40.415Z","type":"step","data":{"stepId":"login","action":"navigate","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:40.459Z","type":"step","data":{"stepId":"login","action":"navigate","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:40.460Z","type":"step","data":{"stepId":"fill-username","action":"fill","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:40.497Z","type":"step","data":{"stepId":"fill-username","action":"fill","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:40.497Z","type":"step","data":{"stepId":"fill-password","action":"fill","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:40.512Z","type":"step","data":{"stepId":"fill-password","action":"fill","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:40.512Z","type":"step","data":{"stepId":"submit-login","action":"click","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:40.597Z","type":"step","data":{"stepId":"submit-login","action":"click","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:40.598Z","type":"step","data":{"stepId":"fill-member-id","action":"fill","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:45.627Z","type":"step","data":{"stepId":"fill-member-id","action":"fill","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:45.628Z","type":"step","data":{"stepId":"submit-search","action":"click","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:45.714Z","type":"step","data":{"stepId":"submit-search","action":"click","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:45.715Z","type":"step","data":{"stepId":"open-member","action":"click","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:55.777Z","type":"step","data":{"stepId":"open-member","action":"click","status":"failed","error":"Could not resolve locator after trying 3 strategies. Last error: locator.waitFor: Error: strict mode violation: locator('//tbody//a[contains(@href,\\'/members/\\')]') resolved to 2 elements:\n    1) <a href=\"/members/12345\">Margaret J. Thompson</a> aka getByRole('link', { name: 'Margaret J. Thompson' })\n    2) <a class=\"btn\" href=\"/members/12345\">Open</a> aka getByRole('link', { name: 'Open' })\n\nCall log:\n\u001b[2m  - waiting for locator('//tbody//a[contains(@href,\\'/members/\\')]') to be visible\u001b[22m\n"}}
+{"ts":"2026-08-16T12:56:55.778Z","type":"failure","data":{"code":"ELEMENT_NOT_FOUND","stepId":"open-member","observed":"Could not resolve locator after trying 3 strategies. Last error: locator.waitFor: Error: strict mode violation: locator('//tbody//a[contains(@href,\\'/members/\\')]') resolved to 2 elements:\n    1) <a href=\"/members/12345\">Margaret J. Thompson</a> aka getByRole('link', { name: 'Margaret J. Thompson' })\n    2) <a class=\"btn\" href=\"/members/12345\">Open</a> aka getByRole('link', { name: 'Open' })\n\nCall log:\n\u001b[2m  - waiting for locator('//tbody//a[contains(@href,\\'/members/\\')]') to be visible\u001b[22m\n"}}

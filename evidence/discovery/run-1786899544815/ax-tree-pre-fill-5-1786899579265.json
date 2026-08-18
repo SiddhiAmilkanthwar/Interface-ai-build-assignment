@@ -1,0 +1,20 @@
+- text: "FNB Core Banking System v4.2.1 | User: admin | Branch: MAIN"
+- link "Member Search":
+  - /url: /members
+- link "Accounts":
+  - /url: /members
+- link "Reports":
+  - /url: /members
+- link "Logout":
+  - /url: /logout
+- text: MEMBER SEARCH
+- table:
+  - rowgroup:
+    - 'row "Member ID: Search"':
+      - cell "Member ID:":
+        - text: "Member ID:"
+        - textbox "member-id"
+      - cell "Search":
+        - button "Search"
+- paragraph: Enter a Member ID above and click Search to locate a member record.
+- text: "FNB Core Banking © 2009 Fidelity National Banking Systems Inc. | Session: SID-1786899565745"

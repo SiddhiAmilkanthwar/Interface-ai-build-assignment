@@ -1,0 +1,52 @@
+<div class="panel">
+  <div class="panel-title">MEMBER SEARCH</div>
+  <form method="GET" action="/members">
+    <table style="width:auto; border:none;">
+      <tr>
+        <td style="border:none;">
+          <label for="q">Member ID:</label>
+          <input type="text" id="q" name="q" aria-label="member-id" value="<%- query || '' %>">
+        </td>
+        <td style="border:none; padding-left:8px; vertical-align:bottom;">
+          <button type="submit" class="btn" role="button" aria-label="Search">Search</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>
+
+<% if (query && results.length === 0) { %>
+  <div class="error" id="no-results">No member found matching ID: <strong><%- query %></strong></div>
+<% } %>
+
+<% if (results.length > 0) { %>
+<div class="panel">
+  <div class="panel-title">SEARCH RESULTS</div>
+  <table id="results-table">
+    <thead>
+      <tr>
+        <th>Member ID</th>
+        <th>Full Name</th>
+        <th>Phone</th>
+        <th>Member Since</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const m of results) { %>
+      <tr>
+        <td><%- m.id %></td>
+        <td><a href="/members/<%- m.id %>"><%- m.name %></a></td>
+        <td><%- m.phone %></td>
+        <td><%- m.joinDate %></td>
+        <td><a href="/members/<%- m.id %>" class="btn">Open</a></td>
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+
+<% if (!query) { %>
+<p style="font-size:11px; color:#666;">Enter a Member ID above and click Search to locate a member record.</p>
+<% } %>

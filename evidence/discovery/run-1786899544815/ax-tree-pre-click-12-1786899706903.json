@@ -1,0 +1,28 @@
+- text: "FNB Core Banking System v4.2.1 | User: admin | Branch: MAIN"
+- link "Member Search":
+  - /url: /members
+- link "Accounts":
+  - /url: /members
+- link "Reports":
+  - /url: /members
+- link "Logout":
+  - /url: /logout
+- text: ACCOUNT DETAIL — ACC-9010
+- table:
+  - rowgroup:
+    - 'row "Account Number: ACC-9010"':
+      - cell "Account Number:"
+      - cell "ACC-9010"
+    - 'row "Type: SAVINGS"':
+      - cell "Type:"
+      - cell "SAVINGS"
+    - 'row "Current Balance: $5500.00"':
+      - cell "Current Balance:"
+      - cell "$5500.00"
+    - 'row "Status: ACTIVE"':
+      - cell "Status:"
+      - cell "ACTIVE"
+- button "Open Servicing"
+- link "« Back to Member":
+  - /url: /members/67890
+- text: "FNB Core Banking © 2009 Fidelity National Banking Systems Inc. | Session: SID-1786899565745"

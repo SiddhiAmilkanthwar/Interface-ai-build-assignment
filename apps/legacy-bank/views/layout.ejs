@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%- title %> — FNB Core Banking System v4.2</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 13px; background: #d4d0c8; margin: 0; }
+    #header { background: #003366; color: white; padding: 6px 10px; font-size: 14px; font-weight: bold; border-bottom: 2px solid #cc9900; }
+    #header span { font-size: 11px; font-weight: normal; color: #aac8e8; margin-left: 20px; }
+    #nav { background: #336699; padding: 4px 10px; }
+    #nav a { color: white; text-decoration: none; font-size: 12px; margin-right: 16px; padding: 2px 6px; }
+    #nav a:hover { background: #cc9900; }
+    #content { padding: 16px; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #999; padding: 4px 8px; font-size: 12px; }
+    th { background: #336699; color: white; font-size: 11px; text-transform: uppercase; }
+    tr:nth-child(even) td { background: #e8e4dc; }
+    .btn { background: #336699; color: white; border: 1px solid #003366; padding: 3px 12px; font-size: 12px; cursor: pointer; }
+    .btn:hover { background: #003366; }
+    .btn-danger { background: #990000; border-color: #660000; }
+    .panel { background: white; border: 1px solid #999; padding: 12px; margin-bottom: 12px; }
+    .panel-title { background: #336699; color: white; padding: 4px 8px; font-size: 12px; font-weight: bold; margin: -12px -12px 10px -12px; }
+    .error { color: #cc0000; font-weight: bold; border: 1px solid #cc0000; background: #ffe0e0; padding: 6px; margin-bottom: 10px; }
+    .warning { color: #cc6600; background: #fff3e0; border: 1px solid #cc6600; padding: 6px; margin-bottom: 10px; }
+    .success-msg { color: #006600; background: #e0ffe0; border: 1px solid #006600; padding: 6px; margin-bottom: 10px; }
+    label { display: block; font-size: 12px; margin-bottom: 2px; }
+    input[type=text], input[type=password] { border: 1px solid #999; padding: 3px 6px; font-size: 12px; width: 200px; }
+    #footer { background: #003366; color: #aaa; padding: 4px 10px; font-size: 10px; position: fixed; bottom: 0; width: 100%; }
+    .loading-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100; }
+    .loading-box { background: white; width: 300px; margin: 200px auto; padding: 20px; text-align: center; border: 2px solid #336699; }
+  </style>
+</head>
+<body>
+<div id="header">
+  FNB Core Banking System
+  <span>v4.2.1 | User: <%- currentUser || 'GUEST' %> | Branch: MAIN</span>
+</div>
+<div id="nav">
+  <a href="/members">Member Search</a>
+  <a href="/members">Accounts</a>
+  <a href="/members">Reports</a>
+  <a href="/logout">Logout</a>
+</div>
+<div id="content">
+  <%- body %>
+</div>
+<div id="footer">
+  FNB Core Banking &copy; 2009 Fidelity National Banking Systems Inc. | Session: <%- sessionId || 'N/A' %>
+</div>
+</body>
+</html>

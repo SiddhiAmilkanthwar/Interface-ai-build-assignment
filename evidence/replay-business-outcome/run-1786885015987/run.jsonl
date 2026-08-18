@@ -1,0 +1,13 @@
+{"ts":"2026-08-16T12:56:55.988Z","type":"run_start","data":{"capabilityId":"member.account_servicing","inputs":{"member_id":"99999"}}}
+{"ts":"2026-08-16T12:56:55.988Z","type":"step","data":{"stepId":"login","action":"navigate","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:56.024Z","type":"step","data":{"stepId":"login","action":"navigate","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:56.025Z","type":"step","data":{"stepId":"fill-username","action":"fill","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:56.052Z","type":"step","data":{"stepId":"fill-username","action":"fill","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:56.053Z","type":"step","data":{"stepId":"fill-password","action":"fill","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:56.067Z","type":"step","data":{"stepId":"fill-password","action":"fill","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:56.067Z","type":"step","data":{"stepId":"submit-login","action":"click","status":"starting","error":null}}
+{"ts":"2026-08-16T12:56:56.134Z","type":"step","data":{"stepId":"submit-login","action":"click","status":"completed","error":null}}
+{"ts":"2026-08-16T12:56:56.135Z","type":"step","data":{"stepId":"fill-member-id","action":"fill","status":"starting","error":null}}
+{"ts":"2026-08-16T12:57:01.162Z","type":"step","data":{"stepId":"fill-member-id","action":"fill","status":"completed","error":null}}
+{"ts":"2026-08-16T12:57:01.163Z","type":"step","data":{"stepId":"submit-search","action":"click","status":"starting","error":null}}
+{"ts":"2026-08-16T12:57:01.248Z","type":"business_outcome","data":{"stepId":"submit-search","code":"MEMBER_NOT_FOUND"}}

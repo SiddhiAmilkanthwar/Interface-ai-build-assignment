@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 12px; background: #f5f5f5; margin: 8px; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #aaa; padding: 4px 8px; }
+    th { background: #336699; color: white; font-size: 11px; }
+    .panel-title { font-weight: bold; background: #e0e8f0; padding: 4px 8px; border: 1px solid #aaa; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+<div class="panel-title">ACCOUNT DETAIL — SERVICING VIEW</div>
+<table>
+  <tr>
+    <th>Field</th>
+    <th>Value</th>
+  </tr>
+  <tr>
+    <td>Account Number</td>
+    <td id="svc-account-id"><%- account.id %></td>
+  </tr>
+  <tr>
+    <td>Account Type</td>
+    <td id="svc-account-type"><%- account.type %></td>
+  </tr>
+  <tr>
+    <td>Current Balance</td>
+    <td id="svc-balance">$<%- account.balance.toFixed(2) %></td>
+  </tr>
+  <tr>
+    <td>Status</td>
+    <td id="svc-status"><%- account.status %></td>
+  </tr>
+  <tr>
+    <td>Member ID</td>
+    <td id="svc-member-id"><%- memberId %></td>
+  </tr>
+  <tr>
+    <td>Last Updated</td>
+    <td><%- new Date().toISOString().split('T')[0] %></td>
+  </tr>
+</table>
+<p style="font-size:10px; color:#666; margin-top:8px;">FNB Core Banking — Read-only servicing view. Use action buttons in the main panel to post transactions.</p>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<div class="panel">
+  <div class="panel-title">ACCOUNT SERVICING — <%- account.id %></div>
+
+  <% if (managerApproval) { %>
+  <div class="error" id="approval-required" role="alert">
+    Manager approval required to service this account. Please contact your supervisor.
+  </div>
+  <% } else { %>
+
+  <div class="success-msg" id="servicing-header">
+    Account Servicing — <%- account.type %> Account <%- account.id %>
+  </div>
+
+  <iframe id="servicing-frame" name="servicing-frame"
+    style="width:100%; height:320px; border:1px solid #999;"
+    src="/accounts/<%- account.id %>/servicing-inner?member=<%- memberId %>">
+  </iframe>
+
+  <div style="margin-top:12px;">
+    <table style="width:auto; border:none;">
+      <tr>
+        <td style="border:none;" colspan="2">
+          <strong>Servicing Actions</strong>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:none;">
+          <form method="POST" action="/accounts/<%- account.id %>/transaction" style="display:inline;">
+            <input type="hidden" name="member" value="<%- memberId %>">
+            <input type="hidden" name="type" value="deposit">
+            <button type="submit" class="btn">Post Deposit</button>
+          </form>
+        </td>
+        <td style="border:none; padding-left:8px;">
+          <form method="POST" action="/accounts/<%- account.id %>/transaction" style="display:inline;">
+            <input type="hidden" name="member" value="<%- memberId %>">
+            <input type="hidden" name="type" value="withdrawal">
+            <button type="submit" class="btn btn-danger">Post Withdrawal</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <% } %>
+</div>
+
+<a href="/members/<%- memberId %>" class="btn">&laquo; Back to Member</a>

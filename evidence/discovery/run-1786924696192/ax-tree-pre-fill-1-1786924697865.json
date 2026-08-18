@@ -1,0 +1,25 @@
+- text: "FNB Core Banking System v4.2.1 | User: GUEST | Branch: MAIN"
+- link "Member Search":
+  - /url: /members
+- link "Accounts":
+  - /url: /members
+- link "Reports":
+  - /url: /members
+- link "Logout":
+  - /url: /logout
+- text: OPERATOR LOGIN — FNB CORE BANKING
+- table:
+  - rowgroup:
+    - row "User ID:":
+      - cell "User ID:"
+      - cell:
+        - textbox "User ID:"
+    - row "Password:":
+      - cell "Password:"
+      - cell:
+        - textbox "Password:"
+    - row "LOGIN":
+      - cell "LOGIN":
+        - button "LOGIN"
+- paragraph: Authorized users only. All activity is logged and monitored.
+- text: "FNB Core Banking © 2009 Fidelity National Banking Systems Inc. | Session: 3bUm3kbuwHvK5gJCF5HDCOkRLG2tPGjM"

@@ -1,0 +1,9 @@
+{"ts":"2026-08-16T12:53:17.002Z","type":"run_start","data":{"capabilityId":"member.account_servicing","inputs":{"member_id":"12345"}}}
+{"ts":"2026-08-16T12:53:17.003Z","type":"step","data":{"stepId":"login","action":"navigate","status":"starting","error":null}}
+{"ts":"2026-08-16T12:53:17.042Z","type":"step","data":{"stepId":"login","action":"navigate","status":"completed","error":null}}
+{"ts":"2026-08-16T12:53:17.043Z","type":"step","data":{"stepId":"fill-username","action":"fill","status":"starting","error":null}}
+{"ts":"2026-08-16T12:53:17.074Z","type":"step","data":{"stepId":"fill-username","action":"fill","status":"completed","error":null}}
+{"ts":"2026-08-16T12:53:17.074Z","type":"step","data":{"stepId":"fill-password","action":"fill","status":"starting","error":null}}
+{"ts":"2026-08-16T12:53:17.085Z","type":"step","data":{"stepId":"fill-password","action":"fill","status":"completed","error":null}}
+{"ts":"2026-08-16T12:53:17.085Z","type":"step","data":{"stepId":"submit-login","action":"click","status":"starting","error":null}}
+{"ts":"2026-08-16T12:53:17.201Z","type":"failure","data":{"code":"CHECKPOINT_FAILED","stepId":"submit-login","observed":"URL 'http://localhost:3000/login' does not contain '/members'"}}

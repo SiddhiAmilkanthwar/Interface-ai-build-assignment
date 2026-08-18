@@ -1,0 +1,203 @@
+{
+  "id": "member.account_servicing",
+  "version": "1.0.0",
+  "status": "approved",
+  "description": "Navigate to a member's savings account and reach the servicing screen. Returns account type and status.",
+  "surface": {
+    "type": "web",
+    "base_url": "http://localhost:3000"
+  },
+  "tenant_overrides": {},
+  "inputs": {
+    "member_id": {
+      "type": "string",
+      "required": true,
+      "description": "The member's numeric ID (e.g. 12345)"
+    }
+  },
+  "steps": [
+    {
+      "id": "login",
+      "action": "navigate",
+      "risk_level": "safe",
+      "url": "http://localhost:3000/login",
+      "timeout_ms": 10000,
+      "business_outcomes": []
+    },
+    {
+      "id": "fill-username",
+      "action": "fill",
+      "risk_level": "safe",
+      "target": {
+        "primary": { "strategy": "label", "value": "User ID:" },
+        "fallbacks": [
+          { "strategy": "xpath", "value": "//input[@name='username']" }
+        ]
+      },
+      "value": "admin",
+      "timeout_ms": 5000,
+      "business_outcomes": []
+    },
+    {
+      "id": "fill-password",
+      "action": "fill",
+      "risk_level": "safe",
+      "target": {
+        "primary": { "strategy": "label", "value": "Password:" },
+        "fallbacks": [
+          { "strategy": "xpath", "value": "//input[@name='password']" }
+        ]
+      },
+      "value": "admin123",
+      "timeout_ms": 5000,
+      "business_outcomes": []
+    },
+    {
+      "id": "submit-login",
+      "action": "click",
+      "risk_level": "safe",
+      "target": {
+        "primary": { "strategy": "role", "role": "button", "name": "LOGIN" },
+        "fallbacks": [
+          { "strategy": "text", "value": "LOGIN" },
+          { "strategy": "xpath", "value": "//button[@type='submit']" }
+        ]
+      },
+      "checkpoint": { "type": "url_contains", "value": "/members" },
+      "timeout_ms": 10000,
+      "business_outcomes": []
+    },
+    {
+      "id": "fill-member-id",
+      "action": "fill",
+      "risk_level": "safe",
+      "target": {
+        "primary": { "strategy": "label", "value": "Member ID:" },
+        "fallbacks": [
+          { "strategy": "aria_label", "value": "member-id" },
+          { "strategy": "xpath", "value": "//input[@name='q']" }
+        ]
+      },
+      "value": "{{member_id}}",
+      "timeout_ms": 5000,
+      "business_outcomes": []
+    },
+    {
+      "id": "submit-search",
+      "action": "click",
+      "risk_level": "safe",
+      "target": {
+        "primary": { "strategy": "role", "role": "button", "name": "Search" },
+        "fallbacks": [
+          { "strategy": "text", "value": "Search" },
+          { "strategy": "xpath", "value": "//button[@type='submit']" }
+        ]
+      },
+      "checkpoint": { "type": "url_contains", "value": "/members" },
+      "timeout_ms": 10000,
+      "business_outcomes": [
+        {
+          "condition": "text_present",
+          "value": "No member found",
+          "code": "MEMBER_NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "id": "open-member",
+      "action": "click",
+      "risk_level": "safe",
+      "target": {
+        "primary": { "strategy": "xpath", "value": "//table[@id='results-table']//td[last()]//a" },
+        "fallbacks": [
+          { "strategy": "xpath", "value": "//table[@id='results-table']//a[@class='btn']" },
+          { "strategy": "xpath", "value": "//tbody//a[contains(@class,'btn') and contains(@href,'/members/')]" }
+        ]
+      },
+      "timeout_ms": 10000,
+      "business_outcomes": []
+    },
+    {
+      "id": "open-savings",
+      "action": "click",
+      "risk_level": "safe",
+      "target": {
+        "primary": { "strategy": "xpath", "value": "//section[@id='accounts']//a[contains(text(),'SAVINGS')]" },
+        "fallbacks": [
+          { "strategy": "xpath", "value": "//table[@id='accounts-table']//a[contains(@href,'/accounts/')]" },
+          { "strategy": "xpath", "value": "//td[@class='acct-type'][contains(text(),'SAVINGS')]/..//a" }
+        ]
+      },
+      "timeout_ms": 10000,
+      "business_outcomes": []
+    },
+    {
+      "id": "open-servicing",
+      "action": "click",
+      "risk_level": "risky",
+      "target": {
+        "primary": { "strategy": "aria_label", "value": "Open Servicing" },
+        "fallbacks": [
+          { "strategy": "xpath", "value": "//button[@aria-label='Open Servicing']" },
+          { "strategy": "xpath", "value": "//button[normalize-space()='Open Servicing']" }
+        ]
+      },
+      "timeout_ms": 10000,
+      "business_outcomes": [
+        {
+          "condition": "text_present",
+          "value": "Manager approval required",
+          "code": "MANAGER_APPROVAL_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "confirm-servicing",
+      "action": "click",
+      "risk_level": "safe",
+      "target": {
+        "primary": { "strategy": "xpath", "value": "//button[@value='confirm']" },
+        "fallbacks": [
+          { "strategy": "xpath", "value": "//button[normalize-space()='Yes, Proceed']" },
+          { "strategy": "text", "value": "Yes, Proceed" }
+        ]
+      },
+      "timeout_ms": 10000,
+      "business_outcomes": [
+        {
+          "condition": "text_present",
+          "value": "Manager approval required",
+          "code": "MANAGER_APPROVAL_REQUIRED"
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "type": "text_present",
+      "value": "Account Servicing"
+    }
+  ],
+  "outputs": {
+    "member_id": {
+      "type": "string",
+      "pii": true,
+      "redact_in_logs": true,
+      "description": "The member ID used in this run"
+    },
+    "account_type": {
+      "type": "string",
+      "pii": false,
+      "redact_in_logs": false,
+      "description": "Account type (SAVINGS, CHECKING, LOAN)"
+    },
+    "status": {
+      "type": "string",
+      "pii": false,
+      "redact_in_logs": false,
+      "description": "Account status (ACTIVE, FROZEN, CLOSED)"
+    }
+  },
+  "recorded_at": "2026-08-16T12:00:00.000Z",
+  "discovery_run_id": "hand-authored-v1"
+}

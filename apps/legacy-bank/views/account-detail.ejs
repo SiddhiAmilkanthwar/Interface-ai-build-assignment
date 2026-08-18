@@ -1,0 +1,56 @@
+<div class="panel">
+  <div class="panel-title">ACCOUNT DETAIL — <%- account.id %></div>
+
+  <% if (loading) { %>
+  <div class="warning" id="loading-msg">
+    &#9203; Retrieving account data from core system... please wait.
+  </div>
+  <% } %>
+
+  <% if (confirmDialog) { %>
+  <div style="border: 2px solid #cc6600; background: #fff8e0; padding: 12px; margin-bottom: 12px;" id="confirm-dialog" role="dialog" aria-label="Confirmation Required">
+    <strong>CONFIRMATION REQUIRED</strong>
+    <p>You are about to open the servicing panel for account <strong><%- account.id %></strong>.<br>
+    This action will be logged. Proceed?</p>
+    <form method="POST" action="/accounts/<%- account.id %>/confirm">
+      <input type="hidden" name="member" value="<%- memberId %>">
+      <button type="submit" name="action" value="confirm" class="btn">Yes, Proceed</button>
+      &nbsp;
+      <a href="/members/<%- memberId %>" class="btn">Cancel</a>
+    </form>
+  </div>
+  <% } %>
+
+  <% if (!loading && !confirmDialog) { %>
+  <table style="width:auto; border:none;">
+    <tr>
+      <td style="border:none; font-weight:bold; width:140px;">Account Number:</td>
+      <td style="border:none;"><%- account.id %></td>
+    </tr>
+    <tr>
+      <td style="border:none; font-weight:bold;">Type:</td>
+      <td style="border:none;"><%- account.type %></td>
+    </tr>
+    <% var balanceColor = account.balance >= 0 ? '#006600' : '#cc0000'; %>
+    <tr>
+      <td style="border:none; font-weight:bold;">Current Balance:</td>
+      <td style="border:none; font-weight:bold; color: <%- balanceColor %>">
+        $<%- account.balance.toFixed(2) %>
+      </td>
+    </tr>
+    <tr>
+      <td style="border:none; font-weight:bold;">Status:</td>
+      <td style="border:none;"><%- account.status %></td>
+    </tr>
+  </table>
+
+  <div style="margin-top:16px;">
+    <form method="POST" action="/accounts/<%- account.id %>/open-servicing">
+      <input type="hidden" name="member" value="<%- memberId %>">
+      <button type="submit" class="btn" role="button" name="Open Servicing" aria-label="Open Servicing">Open Servicing</button>
+    </form>
+  </div>
+  <% } %>
+</div>
+
+<a href="/members/<%- memberId %>" class="btn">&laquo; Back to Member</a>

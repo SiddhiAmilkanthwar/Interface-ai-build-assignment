@@ -1,0 +1,333 @@
+[
+  {
+    "ts": "2026-08-16T17:12:17.304Z",
+    "type": "run_start",
+    "data": {
+      "capabilityId": "member.account_servicing",
+      "inputs": {
+        "member_id": "67890"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.305Z",
+    "type": "step",
+    "data": {
+      "stepId": "login",
+      "action": "navigate",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.336Z",
+    "type": "step",
+    "data": {
+      "stepId": "login",
+      "action": "navigate",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.337Z",
+    "type": "step",
+    "data": {
+      "stepId": "login",
+      "action": "navigate",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.337Z",
+    "type": "step",
+    "data": {
+      "stepId": "fill-username",
+      "action": "fill",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.375Z",
+    "type": "step",
+    "data": {
+      "stepId": "fill-username",
+      "action": "fill",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.375Z",
+    "type": "step",
+    "data": {
+      "stepId": "fill-username",
+      "action": "fill",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.376Z",
+    "type": "step",
+    "data": {
+      "stepId": "fill-password",
+      "action": "fill",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.387Z",
+    "type": "step",
+    "data": {
+      "stepId": "fill-password",
+      "action": "fill",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.387Z",
+    "type": "step",
+    "data": {
+      "stepId": "fill-password",
+      "action": "fill",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.387Z",
+    "type": "step",
+    "data": {
+      "stepId": "submit-login",
+      "action": "click",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.450Z",
+    "type": "step",
+    "data": {
+      "stepId": "submit-login",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.451Z",
+    "type": "step",
+    "data": {
+      "stepId": "submit-login",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:17.451Z",
+    "type": "step",
+    "data": {
+      "stepId": "fill-member-id",
+      "action": "fill",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.478Z",
+    "type": "step",
+    "data": {
+      "stepId": "fill-member-id",
+      "action": "fill",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.478Z",
+    "type": "step",
+    "data": {
+      "stepId": "fill-member-id",
+      "action": "fill",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.478Z",
+    "type": "step",
+    "data": {
+      "stepId": "submit-search",
+      "action": "click",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.552Z",
+    "type": "step",
+    "data": {
+      "stepId": "submit-search",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.553Z",
+    "type": "step",
+    "data": {
+      "stepId": "submit-search",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.553Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-member",
+      "action": "click",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.606Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-member",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.607Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-member",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.607Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-savings",
+      "action": "click",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.671Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-savings",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.671Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-savings",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.671Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-servicing",
+      "action": "click",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.699Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-servicing",
+      "action": "click",
+      "status": "resumed-after-intervention",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.753Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-servicing",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.753Z",
+    "type": "step",
+    "data": {
+      "stepId": "open-servicing",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.754Z",
+    "type": "step",
+    "data": {
+      "stepId": "confirm-servicing",
+      "action": "click",
+      "status": "starting",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.822Z",
+    "type": "step",
+    "data": {
+      "stepId": "confirm-servicing",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.823Z",
+    "type": "step",
+    "data": {
+      "stepId": "confirm-servicing",
+      "action": "click",
+      "status": "completed",
+      "error": null
+    }
+  },
+  {
+    "ts": "2026-08-16T17:12:22.846Z",
+    "type": "success",
+    "data": {
+      "outputs": {
+        "account_type": "SAVINGS",
+        "status": "ACTIVE",
+        "member_id": "[REDACTED]"
+      }
+    }
+  }
+]

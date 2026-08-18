@@ -1,0 +1,250 @@
+{
+  "id": "member.account_servicing",
+  "version": "1.0.0",
+  "status": "approved",
+  "description": "Auto-generated capability from discovery run.",
+  "surface": {
+    "type": "web",
+    "base_url": "http://localhost:3000"
+  },
+  "tenant_overrides": {},
+  "inputs": {
+    "member_id": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "steps": [
+    {
+      "id": "step-1-fill",
+      "action": "fill",
+      "risk_level": "safe",
+      "target": {
+        "primary": {
+          "strategy": "aria_label",
+          "value": "User ID:"
+        },
+        "fallbacks": [
+          {
+            "strategy": "text",
+            "value": "User ID:"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[contains(text(),'User ID:')]"
+          }
+        ]
+      },
+      "value": "admin",
+      "business_outcomes": [],
+      "timeout_ms": 10000
+    },
+    {
+      "id": "step-2-fill",
+      "action": "fill",
+      "risk_level": "safe",
+      "target": {
+        "primary": {
+          "strategy": "aria_label",
+          "value": "Password:"
+        },
+        "fallbacks": [
+          {
+            "strategy": "text",
+            "value": "Password:"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[contains(text(),'Password:')]"
+          }
+        ]
+      },
+      "value": "admin123",
+      "business_outcomes": [],
+      "timeout_ms": 10000
+    },
+    {
+      "id": "step-3-click",
+      "action": "click",
+      "risk_level": "safe",
+      "target": {
+        "primary": {
+          "strategy": "role",
+          "role": "button",
+          "name": "LOGIN"
+        },
+        "fallbacks": [
+          {
+            "strategy": "text",
+            "value": "LOGIN"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[contains(text(),'LOGIN')]"
+          }
+        ]
+      },
+      "business_outcomes": [],
+      "timeout_ms": 10000
+    },
+    {
+      "id": "step-4-fill",
+      "action": "fill",
+      "risk_level": "safe",
+      "target": {
+        "primary": {
+          "strategy": "aria_label",
+          "value": "member-id"
+        },
+        "fallbacks": [
+          {
+            "strategy": "text",
+            "value": "member-id"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[contains(text(),'member-id')]"
+          }
+        ]
+      },
+      "value": "67890",
+      "business_outcomes": [],
+      "timeout_ms": 10000
+    },
+    {
+      "id": "step-5-click",
+      "action": "click",
+      "risk_level": "safe",
+      "target": {
+        "primary": {
+          "strategy": "role",
+          "role": "button",
+          "name": "Search"
+        },
+        "fallbacks": [
+          {
+            "strategy": "text",
+            "value": "Search"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[contains(text(),'Search')]"
+          }
+        ]
+      },
+      "business_outcomes": [],
+      "timeout_ms": 10000
+    },
+    {
+      "id": "step-6-click",
+      "action": "click",
+      "risk_level": "safe",
+      "target": {
+        "primary": {
+          "strategy": "text",
+          "value": "Open"
+        },
+        "fallbacks": [
+          {
+            "strategy": "xpath",
+            "value": "//*[contains(text(),'Open')]"
+          }
+        ]
+      },
+      "business_outcomes": [],
+      "timeout_ms": 10000
+    },
+    {
+      "id": "step-7-click",
+      "action": "click",
+      "risk_level": "safe",
+      "target": {
+        "primary": {
+          "strategy": "text",
+          "value": "Open SAVINGS"
+        },
+        "fallbacks": [
+          {
+            "strategy": "xpath",
+            "value": "//*[contains(text(),'Open SAVINGS')]"
+          }
+        ]
+      },
+      "business_outcomes": [],
+      "timeout_ms": 10000
+    },
+    {
+      "id": "step-8-click",
+      "action": "click",
+      "risk_level": "risky",
+      "target": {
+        "primary": {
+          "strategy": "role",
+          "role": "button",
+          "name": "Open Servicing"
+        },
+        "fallbacks": [
+          {
+            "strategy": "text",
+            "value": "Open Servicing"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[contains(text(),'Open Servicing')]"
+          }
+        ]
+      },
+      "business_outcomes": [],
+      "timeout_ms": 10000
+    },
+    {
+      "id": "step-9-click",
+      "action": "click",
+      "risk_level": "risky",
+      "target": {
+        "primary": {
+          "strategy": "role",
+          "role": "button",
+          "name": "Yes, Proceed"
+        },
+        "fallbacks": [
+          {
+            "strategy": "text",
+            "value": "Yes, Proceed"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[contains(text(),'Yes, Proceed')]"
+          }
+        ]
+      },
+      "business_outcomes": [],
+      "timeout_ms": 10000
+    }
+  ],
+  "checkpoints": [
+    {
+      "type": "text_present",
+      "value": "Account Servicing"
+    }
+  ],
+  "outputs": {
+    "member_id": {
+      "type": "string",
+      "pii": true,
+      "redact_in_logs": true
+    },
+    "account_type": {
+      "type": "string",
+      "pii": false,
+      "redact_in_logs": false
+    },
+    "status": {
+      "type": "string",
+      "pii": false,
+      "redact_in_logs": false
+    }
+  },
+  "recorded_at": "2026-08-16T17:10:21.771Z",
+  "discovery_run_id": "evidence\\discovery\\run-1786899957921"
+}

@@ -1,0 +1,24 @@
+<div class="panel" style="width:320px; margin:40px auto;">
+  <div class="panel-title">OPERATOR LOGIN — FNB CORE BANKING</div>
+  <% if (error) { %>
+    <div class="error"><%- error %></div>
+  <% } %>
+  <form method="POST" action="/login">
+    <table style="width:100%; border:none;">
+      <tr>
+        <td style="border:none; width:100px;"><label for="username">User ID:</label></td>
+        <td style="border:none;"><input type="text" id="username" name="username" value="<%- username || '' %>"></td>
+      </tr>
+      <tr>
+        <td style="border:none;"><label for="password">Password:</label></td>
+        <td style="border:none;"><input type="password" id="password" name="password"></td>
+      </tr>
+      <tr>
+        <td style="border:none;" colspan="2" align="right">
+          <button type="submit" class="btn">LOGIN</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+  <p style="font-size:10px; color:#666; margin-top:12px;">Authorized users only. All activity is logged and monitored.</p>
+</div>
